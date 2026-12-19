@@ -1,4 +1,4 @@
 workspace:
   packageSet:
-    registry: 77.13.1
+    registry: 87.4.0
   extraPackages: {}

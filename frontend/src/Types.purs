@@ -10,7 +10,7 @@ import Data.Map (Map)
 import Data.Maybe (Maybe)
 import Data.Set (Set)
 import Data.Set as Set
-import Hylograph.Kernel.D3.Simulation (SimulationNode, Link)
+import Hylograph.ForceEngine.Simulation (SimulationNode, Link)
 import Hylograph.Transition.Tick as Tick
 
 -- | A module in the codebase
