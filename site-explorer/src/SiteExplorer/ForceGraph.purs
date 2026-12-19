@@ -261,12 +261,8 @@ initForceGraph selector routes = do
 
   -- Add clustering forces using ForceXGrid/ForceYGrid
   -- These pull each node toward its individual gridX/gridY target
-  let forceXHandle = Core.createForceXGrid 0.08  -- strength
-  let forceYHandle = Core.createForceYGrid 0.05  -- strength
-  _ <- Core.initializeForce forceXHandle nodes
-  _ <- Core.initializeForce forceYHandle nodes
-  Sim.addForceHandle "clusterX" forceXHandle sim
-  Sim.addForceHandle "clusterY" forceYHandle sim
+  Sim.addForceRecipe "clusterX" (Core.createForceXGrid 0.08) sim  -- strength
+  Sim.addForceRecipe "clusterY" (Core.createForceYGrid 0.05) sim  -- strength
 
   -- Collision prevents overlap
   Sim.addForce (Collide "collide" defaultCollide
