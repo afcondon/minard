@@ -25,3 +25,7 @@ frontend/test-*.js
 frontend/test-*.html
 *.duckdb
 .direnv/
+
+# PDFs of markdown are print byproducts, never committed
+docs/**/*.pdf
+kb/**/*.pdf
