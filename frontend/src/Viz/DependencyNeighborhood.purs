@@ -330,7 +330,7 @@ renderFullHATS config nodes = do
 -- | Build the nodes HATS tree
 buildNodesTree :: Config -> Array NeighborNode -> Tree
 buildNodesTree config nodes =
-  forEach "nodes" Group nodes (\n -> n.moduleName <> "." <> n.name) (neighborNodeElem config)
+  forEach "nodes" nodes (\n -> n.moduleName <> "." <> n.name) (neighborNodeElem config)
 
 -- | Render a single neighbor node
 neighborNodeElem :: Config -> NeighborNode -> Tree
@@ -399,7 +399,7 @@ neighborNodeElem config node =
 -- | Build the links HATS tree
 buildLinksTree :: NeighborNode -> Array NeighborNode -> Tree
 buildLinksTree center neighbors =
-  forEach "links" Group neighbors
+  forEach "links" neighbors
     (\n -> n.moduleName <> "." <> n.name)
     (neighborLinkElem center)
 

@@ -490,9 +490,9 @@ buildSVGTree config packageData enableHighlighting =
         [ staticStr "class" "treemap-packages" ]
         [ -- forEach: creates one group per package
           if enableHighlighting
-            then forEach "packages" Group packageData (\(PackageRenderData d) -> d.name)
+            then forEach "packages" packageData (\(PackageRenderData d) -> d.name)
                    (packageGroupTreeWithHighlighting config)
-            else forEach "packages" Group packageData (\(PackageRenderData d) -> d.name)
+            else forEach "packages" packageData (\(PackageRenderData d) -> d.name)
                    (packageGroupTree config)
         ]
     , -- Dependency link layer (on top of packages, pointer-events: none)

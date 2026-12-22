@@ -321,7 +321,7 @@ renderNodesHATS nodes = do
 -- | Create the nodes tree for HATS rendering
 createModuleNodesTree :: Array ModuleNode -> Tree
 createModuleNodesTree nodes =
-  forEach "modules" Group nodes nodeKey moduleNodeHATS
+  forEach "modules" nodes nodeKey moduleNodeHATS
   where
   nodeKey :: ModuleNode -> String
   nodeKey n = show n.id
@@ -656,7 +656,7 @@ renderNodesSinglePkgHATS nodes = do
 -- | Create the nodes tree for single-package HATS rendering
 createModuleNodesSinglePkgTree :: Array ModuleNode -> Tree
 createModuleNodesSinglePkgTree nodes =
-  forEach "modules" Group nodes nodeKey moduleNodeSinglePkgHATS
+  forEach "modules" nodes nodeKey moduleNodeSinglePkgHATS
   where
   nodeKey :: ModuleNode -> String
   nodeKey n = show n.id
@@ -990,7 +990,7 @@ renderAnatomyModuleNodesHATS config nodes = do
 
 createAnatomyModuleNodesTree :: AnatomyModuleConfig -> Array AnatomyModuleNode -> Tree
 createAnatomyModuleNodesTree config nodes =
-  forEach "anatomy-modules" Group nodes nodeKey (anatomyModuleNodeHATS config)
+  forEach "anatomy-modules" nodes nodeKey (anatomyModuleNodeHATS config)
   where
   nodeKey :: AnatomyModuleNode -> String
   nodeKey n = show n.id

@@ -205,7 +205,7 @@ buildSankey width height nodes links labeledLinks =
     ]
   where
   -- Links with gradient fills
-  linksLayer = HATS.forEach "links" Path links (\l -> l.sourceName <> "→" <> l.targetName) \link ->
+  linksLayer = HATS.forEach "links" links (\l -> l.sourceName <> "→" <> l.targetName) \link ->
     let
       linkId = link.sourceName <> "→" <> link.targetName
       linkIdx = fromMaybe 0 $ Array.findIndex (\l -> (l.sourceName <> "→" <> l.targetName) == linkId) links
@@ -228,7 +228,7 @@ buildSankey width height nodes links labeledLinks =
            ] []
 
   -- Nodes
-  nodesLayer = HATS.forEach "nodes" Rect nodes _.name \node ->
+  nodesLayer = HATS.forEach "nodes" nodes _.name \node ->
     let
       w = node.x1 - node.x0
       nodeH = node.y1 - node.y0
@@ -252,7 +252,7 @@ buildSankey width height nodes links labeledLinks =
            ] []
 
   -- Node labels
-  nodeLabelsLayer = HATS.forEach "labels" Text nodes _.name \node ->
+  nodeLabelsLayer = HATS.forEach "labels" nodes _.name \node ->
     let
       nodeH = node.y1 - node.y0
       isRightSide = node.x0 > width * 0.6
@@ -284,7 +284,7 @@ buildSankey width height nodes links labeledLinks =
            ] []
 
   -- Edge labels (small italic text at midpoint of labeled links)
-  edgeLabelsLayer = HATS.forEach "edge-labels" Text labeledLinks (\l -> l.sourceName <> "-label") \ll ->
+  edgeLabelsLayer = HATS.forEach "edge-labels" labeledLinks (\l -> l.sourceName <> "-label") \ll ->
     HATS.elem Text
       [ HATS.thunkedStr "x" (show ll.midX)
       , HATS.thunkedStr "y" (show (ll.midY - 3.0))

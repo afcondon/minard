@@ -364,7 +364,7 @@ renderNodesHATS _config nodes = do
 -- | Create the nodes tree for HATS rendering
 createModuleNodesTree :: Array PackedModuleNode -> Tree
 createModuleNodesTree nodes =
-  forEach "modules" Group nodes nodeKey moduleNodeHATS
+  forEach "modules" nodes nodeKey moduleNodeHATS
   where
   nodeKey :: PackedModuleNode -> String
   nodeKey n = show n.id

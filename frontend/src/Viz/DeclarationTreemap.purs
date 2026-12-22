@@ -296,7 +296,7 @@ buildTreemapSVG config positioned posMap =
       Nothing -> false
 
     children =
-      [ forEach "decls" Group positioned (\pd -> pd.decl.name) (declarationCell config)
+      [ forEach "decls" positioned (\pd -> pd.decl.name) (declarationCell config)
       ] <>
         -- Skip dependency links in focused mode (the neighborhood overlay shows them)
         if isFocusedMode then []

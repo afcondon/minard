@@ -537,7 +537,7 @@ renderNodesHATS nodes callbacks = do
 -- | Create the nodes tree for HATS rendering
 createPackageNodesTree :: Array PackageNode -> Callbacks -> Tree
 createPackageNodesTree nodes callbacks =
-  forEach "packages" Group nodes nodeKey (packageNodeHATS callbacks)
+  forEach "packages" nodes nodeKey (packageNodeHATS callbacks)
   where
   nodeKey :: PackageNode -> String
   nodeKey n = show n.id

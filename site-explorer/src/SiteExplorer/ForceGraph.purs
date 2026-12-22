@@ -147,7 +147,7 @@ linksTree nodes links =
     nodeMap = Map.fromFoldable $ map (\n -> n.id /\ n) nodes
     getNode id = Map.lookup id nodeMap
   in
-  forEach "links" Line links (\l -> show l.source <> "-" <> show l.target) \link ->
+  forEach "links" links (\l -> show l.source <> "-" <> show l.target) \link ->
     case getNode link.source, getNode link.target of
       Just src, Just tgt ->
         elem Line
@@ -165,7 +165,7 @@ linksTree nodes links =
 -- | Nodes tree with .node class for CSS styling and click handler
 nodesTree :: ForceConfig -> (String -> Effect Unit) -> Array RouteNode -> Tree
 nodesTree config onNodeClick nodes =
-  forEach "nodes" Circle nodes (\n -> show n.id) \node ->
+  forEach "nodes" nodes (\n -> show n.id) \node ->
     let
       -- Node radius based on depth (like original)
       radius = case node.depth of
@@ -187,7 +187,7 @@ nodesTree config onNodeClick nodes =
 -- | Labels tree (route names)
 labelsTree :: Array RouteNode -> Tree
 labelsTree nodes =
-  forEach "labels" Text nodes (\n -> show n.id) \node ->
+  forEach "labels" nodes (\n -> show n.id) \node ->
     let
       -- Label offset based on depth (like original)
       dy = case node.depth of

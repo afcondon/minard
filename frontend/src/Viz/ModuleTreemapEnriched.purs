@@ -715,7 +715,7 @@ buildEnrichedTreemapTree config enriched =
       , staticStr "style" "background: transparent; display: block; border-radius: 8px;"
       ]
       ( [ -- Module cells with declarations (rendered first = behind)
-          forEach "modules" Group enriched _.name (enrichedModuleCell config)
+          forEach "modules" enriched _.name (enrichedModuleCell config)
         ]
         -- Dependency links layer (rendered last = on top, but pointer-events: none)
         <> if config.showDependencyLinks

@@ -273,8 +273,8 @@ buildModuleTreemapTree config renderData enableHighlighting =
     ]
     [ -- Modules as treemap cells
       if enableHighlighting
-        then forEach "modules" Group renderData _.name (moduleCellWithHighlighting config)
-        else forEach "modules" Group renderData _.name (moduleCell config)
+        then forEach "modules" renderData _.name (moduleCellWithHighlighting config)
+        else forEach "modules" renderData _.name (moduleCell config)
     ]
 
 -- | Render a single module cell (paperwhite style)

@@ -615,7 +615,7 @@ renderNodesHATS config nodes = do
 -- | Create the nodes tree for HATS rendering
 createPackageNodesTree :: Config -> Array PackageNode -> Tree
 createPackageNodesTree config nodes =
-  forEach "packages" Group nodes nodeKey (packageNodeHATS config)
+  forEach "packages" nodes nodeKey (packageNodeHATS config)
   where
   nodeKey :: PackageNode -> String
   nodeKey n = show n.id

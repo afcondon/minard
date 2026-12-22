@@ -417,7 +417,7 @@ renderNodesHATS config nodes = do
 
 createNodesTree :: Config -> Array AnatomyNode -> Tree
 createNodesTree config nodes =
-  forEach "anatomy-packages" Group nodes nodeKey (nodeHATS config)
+  forEach "anatomy-packages" nodes nodeKey (nodeHATS config)
   where
   nodeKey :: AnatomyNode -> String
   nodeKey n = show n.id

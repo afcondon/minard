@@ -366,7 +366,7 @@ renderFullHATS config nodes edges neighborMap = do
 -- | Build the nodes HATS tree
 buildNodesTree :: Config -> Array DeclNode -> NeighborMap -> Tree
 buildNodesTree config nodes neighborMap =
-  forEach "decl-nodes" Group nodes (\n -> n.fullName) (declNodeElem config neighborMap)
+  forEach "decl-nodes" nodes (\n -> n.fullName) (declNodeElem config neighborMap)
 
 -- | Render a single declaration node
 declNodeElem :: Config -> NeighborMap -> DeclNode -> Tree

@@ -766,7 +766,7 @@ createPackageNodesTreeWithLinks callbacks nodes =
   let posMap = buildModulePositionMap nodes
       links = computeCrossPackageLinks nodes
   in elem Group []
-       [ forEach "packages" Group nodes nodeKey (packageNodeHATS callbacks)
+       [ forEach "packages" nodes nodeKey (packageNodeHATS callbacks)
        , renderModuleDependencyLinks posMap links
        ]
   where
